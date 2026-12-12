@@ -1,5 +1,7 @@
 node_modules
 .next
 .npm-cache
+.pdfdeps/
+tmp/
 *.log
 extracted-*.png

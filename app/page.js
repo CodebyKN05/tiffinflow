@@ -3,14 +3,15 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CircleCheck, Search, Users, UtensilsCrossed } from 'lucide-react';
 import Shell from '../components/Shell';
-import { customers } from '../lib/data';
+import { useCustomers } from '../lib/customer-store';
 
 export default function Home() {
+ const { customers } = useCustomers();
  const [query,setQuery]=useState(''); const [filter,setFilter]=useState('All');
  const shown=useMemo(()=>customers.filter(c=>(filter==='All'||c.status===filter)&&`${c.name} ${c.area}`.toLowerCase().includes(query.toLowerCase().trim())),[query,filter]);
  const active=customers.filter(c=>c.status==='Active').length;
  const meals=customers.filter(c=>c.status==='Active').reduce((n,c)=>n+(c.meal==='Lunch & dinner'?2:1),0);
- return <Shell><main className="content"><div className="page-heading"><div><div className="eyebrow"><span/> THE DAILY OVERVIEW</div><h1>Good food. Good day. <span>✳</span></h1><p>Here’s what’s happening at Annapurna Tiffins.</p></div><div className="date-chip">YOUR KITCHEN AT A GLANCE</div></div>
+ return <Shell><main className="content"><div className="page-heading"><div><div className="eyebrow"><span/> THE DAILY OVERVIEW</div><h1>Good food. Good day. <span>✳</span></h1><p>Here’s what’s happening at Annapurna Tiffins.</p></div><Link href="/customers/new" className="primary-button">+ Add customer</Link></div>
  <section className="welcome"><div><div className="welcome-kicker">A LITTLE NOTE FOR TODAY</div><h2>Made with love,<br/>delivered with care.</h2><p>Every tiffin is a little piece of home. Here’s to keeping your kitchen running smoothly.</p><a href="#customers">View your customers <ArrowRight size={16}/></a></div><div className="welcome-art" aria-hidden="true"><span className="art-spark one">✳</span><span className="art-spark two">✦</span><div className="plate"><div className="plate-inner"><span>✿</span></div></div><div className="art-caption">A LITTLE JOY IN EVERY BOX</div></div></section>
  <div className="section-heading"><div><span className="eyebrow muted">AT A GLANCE</span><h2>Your kitchen, in numbers</h2></div><span className="section-note">A snapshot of your sample workspace</span></div>
  <section className="stats" aria-label="Dashboard summary"><article className="stat"><div className="stat-top"><span className="stat-icon green"><Users size={19}/></span><span className="stat-tag">CUSTOMERS</span></div><strong>{customers.length.toString().padStart(2,'0')}</strong><p>Total customers</p><small>In your customer list</small></article><article className="stat"><div className="stat-top"><span className="stat-icon orange"><CircleCheck size={19}/></span><span className="stat-tag">SUBSCRIPTIONS</span></div><strong>{active.toString().padStart(2,'0')}</strong><p>Active customers</p><small>Currently receiving tiffins</small></article><article className="stat"><div className="stat-top"><span className="stat-icon purple"><UtensilsCrossed size={19}/></span><span className="stat-tag">MEALS</span></div><strong>{meals.toString().padStart(2,'0')}</strong><p>Active meal selections</p><small>Lunch and dinner counted separately</small></article></section>

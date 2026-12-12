@@ -1,11 +1,6 @@
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { ArrowLeft, MapPin, Phone, UtensilsCrossed, StickyNote } from 'lucide-react';
-import Shell from '../../../components/Shell';
-import { customers } from '../../../lib/data';
+import CustomerDetail from '../../../components/CustomerDetail';
 
-export function generateStaticParams(){ return customers.map(c=>({id:c.id})); }
-export default async function CustomerPage({params}) {
- const {id}=await params; const c=customers.find(x=>x.id===id); if(!c) notFound();
- return <Shell><main className="content detail-content"><Link href="/" className="back"><ArrowLeft size={16}/> Back to customers</Link><div className="detail-heading"><div><div className="eyebrow"><span/> CUSTOMER DETAILS</div><h1>A little more about {c.name.split(' ')[0]}.</h1><p>Everything you need to make their tiffin feel like home.</p></div></div><section className="detail-grid"><article className="detail-profile"><span className={`avatar large ${c.color}`}>{c.initials}</span><h2>{c.name}</h2><span className={`status ${c.status.toLowerCase()}`}><i/>{c.status}</span><div className="divider"/><div className="contact-row"><Phone size={17}/><span><small>PHONE NUMBER</small>{c.phone || 'Not provided'}</span></div><div className="contact-row"><MapPin size={17}/><span><small>DELIVERY ADDRESS</small>{c.address || 'Not provided'}</span></div></article><div className="detail-right"><article className="detail-card"><div className="card-title"><span className="stat-icon green"><UtensilsCrossed size={19}/></span><div><h2>Meal plan</h2><p>The details of their subscription</p></div></div><div className="detail-values"><div><small>PLAN</small><strong>{c.plan || 'Not provided'}</strong></div><div><small>MEALS</small><strong>{c.meal || 'Not provided'}</strong></div><div><small>DELIVERY DAYS</small><strong>{c.days || 'Not provided'}</strong></div><div><small>DELIVERY AREA</small><strong>{c.area || 'Not provided'}</strong></div></div></article><article className="detail-card note-card"><div className="card-title"><span className="stat-icon yellow"><StickyNote size={19}/></span><div><h2>A note from the kitchen</h2><p>Little things that make a difference</p></div></div><blockquote>“{c.note || 'Not provided'}”</blockquote></article></div></section><p className="footnote">This customer profile contains fictional sample data.</p><footer><span>© Annapurna Tiffins</span><span>GOOD FOOD, GOOD COMPANY <span>✳</span></span></footer></main></Shell>
+export default async function CustomerPage({ params }) {
+  const { id } = await params;
+  return <CustomerDetail id={id}/>;
 }

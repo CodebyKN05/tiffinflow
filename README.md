@@ -1,6 +1,6 @@
 # Annapurna Tiffins dashboard
 
-A Next.js frontend prototype for viewing a tiffin service's customers and meal plans. All customer information is fictional sample data stored in `lib/data.js`; there is no backend or authentication.
+A Next.js frontend prototype for viewing a tiffin service's customers and meal plans. Sample customers are stored in `lib/data.js`. Customers added through the form are stored in the current browser on the current device; they are not shared across browsers or devices and can be lost if browser data is cleared. There is no backend or authentication.
 
 ## Run locally
 
